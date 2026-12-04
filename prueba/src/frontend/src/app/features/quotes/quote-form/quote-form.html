@@ -1,0 +1,106 @@
+<header class="page-head span head-row">
+  <div>
+  <h1 class="page-title" id="quote-title">Price New Quote</h1>
+  <p class="page-sub">Price cover for a small business. The premium is calculated by Northgate's rating service; nothing is validated in the browser.</p>
+  </div>
+  <button nz-button type="button" class="how" (click)="tutorialOpen.set(true)">
+    <nz-icon nzType="question-circle" aria-hidden="true" />How it works
+  </button>
+</header>
+
+<app-quote-tutorial [(open)]="tutorialOpen" />
+
+<section class="card" aria-labelledby="form-title">
+  <h2 id="form-title" class="section-title">Business and cover</h2>
+
+  <app-error-banner [error]="bannerError()" (retry)="retry()" />
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label for="businessName">Business name</label>
+      <input nz-input id="businessName" type="text" formControlName="businessName" autocomplete="organization"
+        [nzStatus]="errorsFor('businessName').length ? 'error' : ''"
+        [attr.aria-invalid]="errorsFor('businessName').length > 0"
+        [attr.aria-describedby]="errorsFor('businessName').length ? 'businessName-error' : null" />
+      @if (errorsFor('businessName').length) {
+        <p class="error" id="businessName-error">{{ errorsFor('businessName').join(' ') }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="businessType">Business type</label>
+      <nz-select nzId="businessType" formControlName="businessType" nzPlaceHolder="Select a business type"
+        [nzStatus]="errorsFor('businessType').length ? 'error' : ''"
+        [attr.aria-invalid]="errorsFor('businessType').length > 0"
+        [attr.aria-describedby]="errorsFor('businessType').length ? 'businessType-error' : null">
+        @for (option of typeOptions(); track option.value) {
+          <nz-option [nzValue]="option.value" [nzLabel]="option.label" />
+        }
+      </nz-select>
+      @if (errorsFor('businessType').length) {
+        <p class="error" id="businessType-error">{{ errorsFor('businessType').join(' ') }}</p>
+      }
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="insuredValue">Insured value (€)</label>
+        <input nz-input id="insuredValue" class="mono" type="number" inputmode="decimal" step="0.01" formControlName="insuredValue"
+          [nzStatus]="errorsFor('insuredValue').length ? 'error' : ''"
+          [attr.aria-invalid]="errorsFor('insuredValue').length > 0"
+          [attr.aria-describedby]="errorsFor('insuredValue').length ? 'insuredValue-error' : 'insuredValue-hint'" />
+        <p class="hint" id="insuredValue-hint">Between 10,000.00 and 2,000,000.00.</p>
+        @if (errorsFor('insuredValue').length) {
+          <p class="error" id="insuredValue-error">{{ errorsFor('insuredValue').join(' ') }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="startDate">Start date</label>
+        <app-date-field inputId="startDate" formControlName="startDate" [min]="startWindow()?.earliest ?? null" [max]="startWindow()?.latest ?? null"
+          [invalid]="errorsFor('startDate').length > 0"
+          [describedBy]="errorsFor('startDate').length ? 'startDate-error' : 'startDate-hint'" />
+        <p class="hint" id="startDate-hint">Today or up to 60 days ahead@if (startWindow(); as w) { ({{ w.earliest }} to {{ w.latest }})}.</p>
+        @if (errorsFor('startDate').length) {
+          <p class="error" id="startDate-error">{{ errorsFor('startDate').join(' ') }}</p>
+        }
+      </div>
+    </div>
+
+    @if (!agents.hasAgent()) {
+      <p class="notice warn" id="agent-needed">Choose who you are acting as (bottom of the sidebar) before creating a quote.</p>
+    }
+    @if (reviewRules(); as rules) {
+      @if (rules.enabled) {
+        <details class="rules" id="review-rules">
+          <summary>When does a quote need review? <span class="mono">rule {{ rules.version }}</span></summary>
+          <ul>
+            @for (c of rules.conditions; track c.code) {
+              <li>{{ c.description }}</li>
+            }
+          </ul>
+          <p>A second agent must approve these quotes before a policy can be issued.</p>
+        </details>
+      }
+    }
+    <button nz-button nzType="primary" nzBlock type="submit" [nzLoading]="submitting()" [disabled]="submitting() || !agents.hasAgent()">
+      {{ submitting() ? 'Calculating…' : 'Calculate premium' }}
+    </button>
+  </form>
+</section>
+
+@if (quote(); as q) {
+  <section class="card result" aria-labelledby="result-title" aria-live="polite">
+    <app-quote-card [quote]="q" headingId="result-title" />
+    <div class="actions">
+      <a nz-button nzType="primary" [routerLink]="['/quotes', q.id]">{{ q.status === 'PendingReview' ? 'Open quote (needs review)' : 'Open quote to issue' }}</a>
+      <button nz-button type="button" (click)="newQuote()">New quote</button>
+    </div>
+  </section>
+} @else {
+  <section class="card placeholder" aria-label="Quote result">
+    <nz-icon nzType="calculator" class="placeholder-icon" aria-hidden="true" />
+    <p class="placeholder-title">No premium yet</p>
+    <p>Fill in the business details and calculate. The rating breakdown, review conditions and next steps appear here.</p>
+  </section>
+}

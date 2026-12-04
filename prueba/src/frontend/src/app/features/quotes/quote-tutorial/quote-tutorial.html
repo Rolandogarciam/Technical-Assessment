@@ -1,0 +1,92 @@
+<nz-modal [nzVisible]="open()" (nzOnCancel)="close()" [nzTitle]="title" [nzFooter]="footer" nzWidth="600px" nzCentered
+  nzClassName="tutorial-modal">
+  <ng-template #title>
+    <span class="kicker">How it works</span> · Pricing a quote
+  </ng-template>
+
+  <ng-container *nzModalContent>
+    <nz-steps nzSize="small" nzProgressDot [nzCurrent]="index()" (nzIndexChange)="go($event)" class="steps">
+      @for (s of slides; track s.title) {
+        <nz-step [nzTitle]="s.title" />
+      }
+    </nz-steps>
+
+    <!-- The illustration: a looping animation built from skeleton placeholders only. @switch re-creates it per
+         slide, so each slide's animation starts from its first frame. -->
+    <div class="stage" role="img" [attr.aria-label]="slide().alt">
+      @switch (index()) {
+        @case (0) {
+          <div class="scene form-scene">
+            @for (row of [0, 1, 2, 3]; track row) {
+              <div class="row" [style.--i]="row">
+                <span class="bone label"></span>
+                <span class="bone field"><span class="fill"></span></span>
+              </div>
+            }
+            <span class="cursor"></span>
+          </div>
+        }
+        @case (1) {
+          <div class="scene calc-scene">
+            <div class="left">
+              <span class="bone field"></span>
+              <span class="bone field short"></span>
+              <span class="press">
+                <nz-skeleton-element nzType="button" [nzActive]="true" nzBlock />
+              </span>
+            </div>
+            <div class="card result">
+              <span class="bone big"></span>
+              @for (line of [0, 1, 2, 3]; track line) {
+                <span class="line" [style.--i]="line"><span class="bone"></span><span class="bone amount"></span></span>
+              }
+            </div>
+          </div>
+        }
+        @case (2) {
+          <div class="scene review-scene">
+            <div class="card">
+              <span class="bone title"></span>
+              <div class="flag"><span class="bone"></span><span class="bone short"></span></div>
+              <span class="verdict"><nz-icon nzType="check-circle" /></span>
+            </div>
+            <div class="agents">
+              <span class="agent a1"><nz-skeleton-element nzType="avatar" [nzActive]="true" /><span class="bone"></span></span>
+              <span class="agent a2"><nz-skeleton-element nzType="avatar" [nzActive]="true" /><span class="bone"></span></span>
+            </div>
+          </div>
+        }
+        @case (3) {
+          <div class="scene issue-scene">
+            <div class="card quote"><span class="bone title"></span><span class="bone"></span><span class="bone short"></span></div>
+            <nz-icon nzType="arrow-right" class="arrow" />
+            <div class="card policy">
+              <span class="bone title"></span>
+              @for (v of [0, 1, 2]; track v) {
+                <span class="line" [style.--i]="v"><span class="bone"></span><span class="bone amount"></span></span>
+              }
+            </div>
+          </div>
+        }
+      }
+    </div>
+
+    <h3 class="slide-title" aria-live="polite">{{ index() + 1 }}. {{ slide().title }}</h3>
+    <p class="slide-text">{{ slide().text }}</p>
+  </ng-container>
+
+  <ng-template #footer>
+    <div class="footer">
+      <button nz-button nzType="text" type="button" (click)="close()">Skip</button>
+      <span class="spacer"></span>
+      @if (index() > 0) {
+        <button nz-button type="button" (click)="go(index() - 1)">Back</button>
+      }
+      @if (isLast()) {
+        <button nz-button nzType="primary" type="button" (click)="close()">Start pricing</button>
+      } @else {
+        <button nz-button nzType="primary" type="button" (click)="go(index() + 1)">Next</button>
+      }
+    </div>
+  </ng-template>
+</nz-modal>
