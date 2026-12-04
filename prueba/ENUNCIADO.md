@@ -18,7 +18,7 @@ The users are Northgate's **agents**. Authentication is out of scope: you may as
 
 ## Goal
 
-Build one working web solution for agents: an **Angular** single-page application that uses a **.NET** Web API. The frontend must use the backend for its data and actions; it must not be an isolated mock. Choose the persistence that suits you and explain why.
+Build one working web solution for agents: an **Angular** single-pa ge application that uses a **.NET** Web API. The frontend must use the backend for its data and actions; it must not be an isolated mock. Choose the persistence that suits you and explain why.
 
 ## Rating rules
 
