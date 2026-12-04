@@ -1,0 +1,52 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Northgate.Domain", "Northgate.Domain\Northgate.Domain.csproj", "{9F75CBC5-03CC-4E6B-9579-82AEE45291F7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Northgate.Api", "Northgate.Api\Northgate.Api.csproj", "{180B5A98-96A5-4DA2-A842-D6F01A113482}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Northgate.Domain.Tests", "..\..\tests\Northgate.Domain.Tests\Northgate.Domain.Tests.csproj", "{EF6A6D27-8BC8-4075-B62F-105BA867B589}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Northgate.Api.Tests", "..\..\tests\Northgate.Api.Tests\Northgate.Api.Tests.csproj", "{F5CBD8E5-E7FF-4C1F-B43D-CE58BEA702BA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Northgate.Persistence", "Northgate.Persistence\Northgate.Persistence.csproj", "{92618CE3-35B0-41E7-B8E8-439632DA3EB0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Northgate.Contracts", "Northgate.Contracts\Northgate.Contracts.csproj", "{A9997795-6D1C-44DD-BE3D-66B93C5364BD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9F75CBC5-03CC-4E6B-9579-82AEE45291F7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9F75CBC5-03CC-4E6B-9579-82AEE45291F7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9F75CBC5-03CC-4E6B-9579-82AEE45291F7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9F75CBC5-03CC-4E6B-9579-82AEE45291F7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{180B5A98-96A5-4DA2-A842-D6F01A113482}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{180B5A98-96A5-4DA2-A842-D6F01A113482}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{180B5A98-96A5-4DA2-A842-D6F01A113482}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{180B5A98-96A5-4DA2-A842-D6F01A113482}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EF6A6D27-8BC8-4075-B62F-105BA867B589}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EF6A6D27-8BC8-4075-B62F-105BA867B589}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EF6A6D27-8BC8-4075-B62F-105BA867B589}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EF6A6D27-8BC8-4075-B62F-105BA867B589}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F5CBD8E5-E7FF-4C1F-B43D-CE58BEA702BA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F5CBD8E5-E7FF-4C1F-B43D-CE58BEA702BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F5CBD8E5-E7FF-4C1F-B43D-CE58BEA702BA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F5CBD8E5-E7FF-4C1F-B43D-CE58BEA702BA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{92618CE3-35B0-41E7-B8E8-439632DA3EB0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{92618CE3-35B0-41E7-B8E8-439632DA3EB0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{92618CE3-35B0-41E7-B8E8-439632DA3EB0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{92618CE3-35B0-41E7-B8E8-439632DA3EB0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A9997795-6D1C-44DD-BE3D-66B93C5364BD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A9997795-6D1C-44DD-BE3D-66B93C5364BD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A9997795-6D1C-44DD-BE3D-66B93C5364BD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A9997795-6D1C-44DD-BE3D-66B93C5364BD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

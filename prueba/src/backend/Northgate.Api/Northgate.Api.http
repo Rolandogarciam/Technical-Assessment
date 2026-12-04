@@ -1,0 +1,39 @@
+@baseUrl = http://localhost:5095
+
+### Business types and rates
+GET {{baseUrl}}/api/rating/business-types
+
+### Create a quote (201)
+# @name createQuote
+POST {{baseUrl}}/api/quotes
+Content-Type: application/json
+
+{
+  "businessName": "Café Lumière",
+  "businessType": "Restaurant",
+  "insuredValue": 600000.00,
+  "startDate": "{{$datetime 'yyyy-MM-dd' 6 d}}"
+}
+
+### Read the quote back (200)
+GET {{baseUrl}}/api/quotes/{{createQuote.response.body.$.id}}
+
+### Unknown quote (404 QUOTE_NOT_FOUND)
+GET {{baseUrl}}/api/quotes/000000000000000000000000
+
+### Every field invalid (400 VALIDATION_FAILED, four field errors)
+POST {{baseUrl}}/api/quotes
+Content-Type: application/json
+
+{
+  "businessName": " ",
+  "businessType": "Hotel",
+  "insuredValue": 5000,
+  "startDate": "2020-01-01"
+}
+
+### Malformed JSON (400 VALIDATION_FAILED)
+POST {{baseUrl}}/api/quotes
+Content-Type: application/json
+
+{ not json
