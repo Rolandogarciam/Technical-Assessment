@@ -1,0 +1,90 @@
+<a class="back" routerLink="/policies"><nz-icon nzType="arrow-left" aria-hidden="true" />Policy register</a>
+
+<app-error-banner [error]="error()" (retry)="load()" />
+
+@if (policy(); as p) {
+  <header class="head">
+    <div>
+      <h1 class="page-title" id="policy-heading">Policy <span class="mono">{{ p.policyNumber }}</span></h1>
+      <p class="page-sub">{{ p.businessName }} · {{ typeLabel() }} · from quote <a class="mono" [routerLink]="['/quotes', p.quoteId]">{{ p.quoteNumber }}</a></p>
+    </div>
+    <app-status-badge [status]="p.status" />
+  </header>
+
+  <dl class="figures">
+    <div><dt>Premium in force</dt><dd class="big">{{ p.annualPremiumInForce | money }}</dd><dd class="note">annual</dd></div>
+    <div><dt>Insured value</dt><dd class="big">{{ p.insuredValue | money }}</dd><dd class="note">current version</dd></div>
+    <div><dt>Term</dt><dd class="mid"><span class="nowrap">{{ p.startDate }}</span> → <span class="nowrap">{{ p.endDate }}</span></dd><dd class="note">{{ p.totalTermDays }} days</dd></div>
+    <div><dt>Net premium charged</dt><dd class="mid">{{ p.netPremium | money }}</dd><dd class="note">sum of movements</dd></div>
+    <div><dt>Issued</dt><dd class="mid">{{ p.issuedAt | date: 'yyyy-MM-dd HH:mm' : 'UTC' }} UTC</dd><dd class="note">by {{ p.issuedBy }}</dd></div>
+  </dl>
+
+  @if (p.status === 'Active') {
+    <div class="actions-grid">
+      <section class="card">
+        <app-endorse-form [policy]="p" (endorsed)="onChanged($event)" />
+      </section>
+      <section class="card">
+        <app-cancel-form [policy]="p" (cancelled)="onChanged($event)" />
+      </section>
+    </div>
+    @if (!agents.hasAgent()) {
+      <p class="notice warn">Choose who you are acting as (bottom of the sidebar) before changing this policy.</p>
+    }
+  } @else if (p.cancellation; as c) {
+    <p class="notice" id="cancellation-notice">Cancelled effective {{ c.effectiveDate }} by {{ c.cancelledBy }}: “{{ c.reason }}”.
+      Refund {{ c.refund | money }}. This policy can no longer be changed.</p>
+  } @else {
+    <p class="notice">This policy is {{ p.status | lowercase }} and can no longer be changed.</p>
+  }
+
+  <section class="surface" aria-labelledby="versions-heading">
+    <div class="surface-bar"><h2 id="versions-heading">Versions</h2><span class="muted small">Every change creates a new version; earlier ones are kept.</span></div>
+    <nz-table id="versions-table" #versions [nzData]="p.versions" [nzShowPagination]="false" [nzFrontPagination]="false" nzSize="small">
+      <thead>
+        <tr><th>Version</th><th>Type</th><th>Effective</th><th class="num">Insured value</th><th class="num">Annual premium</th><th>Who</th><th>When (UTC)</th><th>Why</th></tr>
+      </thead>
+      <tbody>
+        @for (v of versions.data; track v.versionNumber) {
+          <tr [class.current]="$last">
+            <td class="mono">v{{ v.versionNumber }}@if ($last) { <span class="current-tag">current</span> }</td>
+            <td><span class="type" [class]="'type ' + v.type">{{ v.type }}</span></td>
+            <td class="mono">{{ v.effectiveDate }}</td>
+            <td class="num">{{ v.insuredValue | money }}</td>
+            <td class="num">{{ v.annualPremium | money }}</td>
+            <td>{{ v.recordedBy }}</td>
+            <td class="mono">{{ v.recordedAt | date: 'yyyy-MM-dd HH:mm' : 'UTC' }}</td>
+            <td class="why">{{ v.reason }}</td>
+          </tr>
+        }
+      </tbody>
+    </nz-table>
+  </section>
+
+  <section class="surface" aria-labelledby="movements-heading">
+    <div class="surface-bar"><h2 id="movements-heading">Premium movements</h2><span class="muted small">Append-only ledger: amounts are prorated by days remaining.</span></div>
+    <nz-table id="movements-table" #movements [nzData]="p.movements" [nzShowPagination]="false" [nzFrontPagination]="false" nzSize="small">
+      <thead>
+        <tr>
+          <th>#</th><th>Type</th><th>Effective</th><th class="num">Days</th><th class="num">Amount</th><th class="num">Running total</th>
+          <th>Who</th><th>When (UTC)</th><th>Why</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (m of movements.data; track m.sequence) {
+          <tr>
+            <td class="mono">{{ m.sequence }}</td>
+            <td><span class="type" [class]="'type ' + m.type">{{ m.type }}</span></td>
+            <td class="mono">{{ m.effectiveDate }}</td>
+            <td class="num">{{ m.daysRemaining }}/{{ m.totalTermDays }}</td>
+            <td class="num" [class.negative]="m.amount < 0">{{ m.amount | money }}</td>
+            <td class="num">{{ m.runningNetPremium | money }}</td>
+            <td>{{ m.performedBy }}</td>
+            <td class="mono">{{ m.performedAt | date: 'yyyy-MM-dd HH:mm' : 'UTC' }}</td>
+            <td class="why">{{ m.reason }}</td>
+          </tr>
+        }
+      </tbody>
+    </nz-table>
+  </section>
+}

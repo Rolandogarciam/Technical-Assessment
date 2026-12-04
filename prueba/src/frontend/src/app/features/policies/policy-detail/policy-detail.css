@@ -1,0 +1,29 @@
+:host { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+.back { display: inline-flex; align-items: center; gap: 0.4rem; justify-self: start; font-size: 0.8125rem; font-weight: 500; margin-bottom: -0.5rem; }
+.head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.head .page-title .mono { font-weight: 600; }
+h2 { margin: 0; font-size: 0.95rem; font-weight: 600; }
+.small { font-size: 0.75rem; }
+
+/* Single-elevation figure strip divided by hairlines (prototype portfolio strip). */
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin: 0;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.figures > div { padding: 1rem 1.25rem; border-left: 1px solid var(--border); }
+.figures > div:first-child { border-left: 0; }
+.figures dt { color: var(--muted); font-size: 0.75rem; font-weight: 500; }
+.figures dd { margin: 0.35rem 0 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.figures .big { font-size: 1.5rem; font-weight: 600; color: var(--text); }
+.figures .mid { font-size: 0.875rem; color: var(--text); }
+.figures .note { margin-top: 0.2rem; font-family: inherit; color: var(--muted); font-size: 0.75rem; }
+
+.actions-grid { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 960px) { .actions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+.notice { margin: 0; }
+
+.num, td.mono { font-size: 0.75rem; }
+.negative { color: var(--danger); }
+.type { font-weight: 500; }
+.type.Endorsement { color: #1d4ed8; }
+.type.Cancellation { color: #b91c1c; }
+.current td { background: #f8fafc; }
+.current-tag { margin-left: 0.4rem; font-family: inherit; font-size: 0.625rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
