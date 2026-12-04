@@ -1,0 +1,59 @@
+<nz-layout class="shell">
+  <nz-sider class="sider" nzWidth="256px" nzBreakpoint="lg" [nzCollapsedWidth]="0" nzCollapsible [nzTrigger]="null"
+    [nzCollapsed]="collapsed()" (nzCollapsedChange)="collapsed.set($event)">
+    <div class="sider-inner">
+      <a class="brand" routerLink="/policies" (click)="navigated()">Northgate Cover</a>
+
+      <nav aria-label="Primary navigation" class="nav">
+        <ul nz-menu nzTheme="dark" nzMode="inline">
+          @for (item of nav; track item.id) {
+            <li nz-menu-item [nzSelected]="current().section === item.id">
+              <a [routerLink]="item.link" [queryParams]="item.query ?? null" (click)="navigated()"
+                [attr.aria-current]="current().section === item.id ? 'page' : null">
+                <nz-icon [nzType]="item.icon" aria-hidden="true" />
+                <span>{{ item.label }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <div class="agent">
+        <label for="acting-as">Acting agent (audit trail)</label>
+        <nz-select nzId="acting-as" class="agent-select" nzSize="small" [ngModel]="agents.agent()" (ngModelChange)="setAgent($event)"
+          nzPlaceHolder="Choose who you are" nzDropdownClassName="agent-dropdown">
+          @for (a of agents.agents; track a) {
+            <nz-option [nzValue]="a" [nzLabel]="a" />
+          }
+        </nz-select>
+        <p class="agent-note">Demo users: the role is part of the name; roles are not enforced.</p>
+      </div>
+    </div>
+  </nz-sider>
+
+  @if (!collapsed()) {
+    <div class="scrim" aria-hidden="true" (click)="collapsed.set(true)"></div>
+  }
+
+  <nz-layout class="workspace">
+    <nz-header class="topbar">
+      <div class="crumb">
+        <button nz-button nzType="text" class="menu-toggle" aria-label="Open navigation" (click)="collapsed.set(!collapsed())">
+          <nz-icon nzType="menu" />
+        </button>
+        <span class="crumb-text">{{ current().crumb }}</span>
+      </div>
+      @if (current().section !== 'new-quote') {
+        <a nz-button nzType="primary" routerLink="/quotes/new" class="new-quote">
+          <nz-icon nzType="plus" aria-hidden="true" />
+          <span>New Quote</span>
+        </a>
+      }
+    </nz-header>
+    <nz-content>
+      <main class="main">
+        <router-outlet />
+      </main>
+    </nz-content>
+  </nz-layout>
+</nz-layout>

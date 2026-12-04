@@ -1,0 +1,37 @@
+.shell { min-height: 100vh; }
+
+.sider { border-right: 1px solid #1e293b; }
+.sider-inner { display: flex; flex-direction: column; height: 100vh; position: sticky; top: 0; }
+.brand { display: flex; align-items: center; height: 64px; padding: 0 1.5rem; border-bottom: 1px solid rgb(30 41 59 / 0.8);
+  font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; color: #fff; white-space: nowrap; }
+.brand:hover { color: #fff; }
+.nav { flex: 1; padding: 1.25rem 0.75rem; }
+.nav .ant-menu { background: transparent; border: 0; }
+.nav .ant-menu-item { border-radius: 6px; margin: 0 0 4px; width: 100%; padding: 0 12px !important; font-size: 0.875rem; }
+.nav .ant-menu-item a { display: flex; align-items: center; gap: 0.75rem; color: #cbd5e1; }
+.nav .ant-menu-item nz-icon { color: #94a3b8; }
+.nav .ant-menu-item:hover a { color: #fff; }
+.nav .ant-menu-item-selected a { color: #fff; font-weight: 500; }
+
+.agent { border-top: 1px solid rgb(30 41 59 / 0.8); padding: 1rem; display: grid; gap: 0.5rem; }
+.agent label { font-size: 0.75rem; font-weight: 500; color: #94a3b8; }
+.agent-select { width: 100%; }
+.agent-note { margin: 0; font-size: 0.6875rem; line-height: 1.4; color: #94a3b8; }
+
+.workspace { min-width: 0; }
+.topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  border-bottom: 1px solid var(--border); line-height: normal; padding: 0 2rem; }
+.crumb { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+.crumb-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875rem; font-weight: 500; color: #475569; }
+.menu-toggle { display: none; }
+.new-quote { font-size: 0.8125rem; }
+.main { max-width: 1200px; margin: 0 auto; padding: 1.75rem 2rem 3rem; }
+.scrim { display: none; }
+
+@media (max-width: 991px) {
+  .sider { position: fixed !important; inset: 0 auto 0 0; z-index: 40; height: 100vh; }
+  .scrim { display: block; position: fixed; inset: 0; z-index: 30; background: rgb(2 6 23 / 0.5); }
+  .menu-toggle { display: inline-flex; }
+  .topbar { padding: 0 1.25rem; }
+  .main { padding: 1.5rem 1.25rem 3rem; }
+}
