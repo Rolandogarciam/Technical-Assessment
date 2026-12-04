@@ -1,0 +1,8 @@
+namespace Northgate.Domain.Rating;
+
+public static class Money
+{
+    public static decimal Round(decimal amount) => Math.Round(amount, 2, MidpointRounding.AwayFromZero);
+
+    public static bool HasAtMostTwoDecimals(decimal amount) => amount == Round(amount);
+}
