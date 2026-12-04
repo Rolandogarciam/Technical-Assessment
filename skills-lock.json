@@ -1,0 +1,131 @@
+{
+  "skills": {
+    "angular-developer": {
+      "commit": "a82dec786bb965230c2a2a9ba911d74424a62952",
+      "computedHash": "900bf1e588493bff4fd75d385820906c48a5f18ef0b7e11e0b53d23f3ccc0a86",
+      "skillPath": "angular-developer/SKILL.md",
+      "source": "angular/skills",
+      "sourceType": "github"
+    },
+    "angular-new-app": {
+      "commit": "a82dec786bb965230c2a2a9ba911d74424a62952",
+      "computedHash": "0be79572cc707eaf995feb4f3d767594765656edc5deda33b9afa5c7bb177d00",
+      "skillPath": "angular-new-app/SKILL.md",
+      "source": "angular/skills",
+      "sourceType": "github"
+    },
+    "clean-architecture": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "16c740b7d76c50c96cd007c76109c9a43ab22af7132bd434b8931c3235e45a97",
+      "skillPath": "clean-architecture/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "clean-code": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "05c09cd9475e281ef08ffcc11571c50e8cb5fabfa8d6bcdb96ab2d0dbb73a61e",
+      "skillPath": "clean-code/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "create-datadriven-aspnetcore": {
+      "commit": "1f140e794226d096eef7096b87bb28b4269da9a1",
+      "computedHash": "70d14926bc369e3ce2b914e23519a7996152fcd86d3be08626ac4643f5ec3925",
+      "skillPath": "plugins/dotnet-data/skills/create-datadriven-aspnetcore/SKILL.md",
+      "source": "dotnet/skills",
+      "sourceType": "github"
+    },
+    "domain-driven-design": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "0f25f965b072a450ea1a0f408e0b50da4bb09256e4f37420fdde23284e7dbd55",
+      "skillPath": "domain-driven-design/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "dotnet-webapi": {
+      "commit": "1f140e794226d096eef7096b87bb28b4269da9a1",
+      "computedHash": "2aedc615b14b3027800a556a4bf0c28f28f21b09ffc7a546c3865f08a26b79b0",
+      "skillPath": "plugins/dotnet-aspnetcore/skills/dotnet-webapi/SKILL.md",
+      "source": "dotnet/skills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "mongodb": {
+      "commit": "967cbea1a51e6b9387304e1e88ebf57151207c70",
+      "computedHash": "7b0ee3ad46a30588b207333ac9a57873c781b2102e91d8afe43aee7cc67bed7f",
+      "skillPath": "skills/mongodb/SKILL.md",
+      "source": "mongodb/agent-skills",
+      "sourceType": "github"
+    },
+    "mongodb-mcp-setup": {
+      "commit": "967cbea1a51e6b9387304e1e88ebf57151207c70",
+      "computedHash": "7790d029c6daefa0da1cb897327445ad692541579be08e37f67bf4a462665198",
+      "skillPath": "skills/mongodb-mcp-setup/SKILL.md",
+      "source": "mongodb/agent-skills",
+      "sourceType": "github"
+    },
+    "mongodb-natural-language-querying": {
+      "commit": "967cbea1a51e6b9387304e1e88ebf57151207c70",
+      "computedHash": "a48cb9f75e5d9e778c0c2f03eb93e13d56e9bf874adbe1088f881b5255251f6d",
+      "skillPath": "skills/mongodb-natural-language-querying/SKILL.md",
+      "source": "mongodb/agent-skills",
+      "sourceType": "github"
+    },
+    "mongodb-query-optimizer": {
+      "commit": "967cbea1a51e6b9387304e1e88ebf57151207c70",
+      "computedHash": "d5dc8d678a0721169463da65987eb76e117dcbaba4718e607d45822838c9b58b",
+      "skillPath": "skills/mongodb-query-optimizer/SKILL.md",
+      "source": "mongodb/agent-skills",
+      "sourceType": "github"
+    },
+    "mongodb-schema-design": {
+      "commit": "967cbea1a51e6b9387304e1e88ebf57151207c70",
+      "computedHash": "da7d7c64696a992fcbb34146daf319a9cc9dffa4fa9ad21457a937c68c32f55e",
+      "skillPath": "skills/mongodb-schema-design/SKILL.md",
+      "source": "mongodb/agent-skills",
+      "sourceType": "github"
+    },
+    "optimizing-ef-core-queries": {
+      "commit": "1f140e794226d096eef7096b87bb28b4269da9a1",
+      "computedHash": "14bd45305955f1592917ad2ef1e3791c65bf50dd5c654b03cb6342cd6ddfbaba",
+      "skillPath": "plugins/dotnet-data/skills/optimizing-ef-core-queries/SKILL.md",
+      "source": "dotnet/skills",
+      "sourceType": "github"
+    },
+    "pragmatic-programmer": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "5fb5beb3a3e0405ba99092848e1090d88611e685b580a7102c538e1bd6be1e4b",
+      "skillPath": "pragmatic-programmer/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "run-tests": {
+      "commit": "1f140e794226d096eef7096b87bb28b4269da9a1",
+      "computedHash": "ab01fa6046a0775be218f04fa73ccb5309bc437020ecda52941df41f50c04c83",
+      "skillPath": "plugins/dotnet-test/skills/run-tests/SKILL.md",
+      "source": "dotnet/skills",
+      "sourceType": "github"
+    },
+    "setup-local-sdk": {
+      "commit": "1f140e794226d096eef7096b87bb28b4269da9a1",
+      "computedHash": "f5e8291284a307708b3fc878c125f3244db13e2b30cfa50a26439651435a4058",
+      "skillPath": "plugins/dotnet/skills/setup-local-sdk/SKILL.md",
+      "source": "dotnet/skills",
+      "sourceType": "github"
+    },
+    "technical-documentation": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "f7a22ff108d1b2df3b04e318085cfd659cba1b8571e833149ddfbbc56805f56e",
+      "skillPath": "technical-documentation/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
