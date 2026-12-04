@@ -1,0 +1,75 @@
+/* App-wide tokens and helpers. NG-ZORRO provides the component styles (src/theme.less). */
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --text: #0f172a;        /* slate-900 */
+  --text-2: #334155;      /* slate-700 */
+  --muted: #64748b;       /* slate-500 */
+  --border: #e2e8f0;      /* slate-200 */
+  --border-strong: #cbd5e1; /* slate-300 */
+  --brand: #1d4ed8;       /* blue-700 */
+  --focus: #2563eb;
+  --danger: #b91c1c;      /* red-700 */
+  --danger-bg: #fef2f2;
+  --ok: #047857;          /* emerald-700 */
+  --warn: #b45309;        /* amber-700 */
+  --warn-bg: #fffbeb;
+  --neutral-bg: #f1f5f9;  /* slate-100 */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html, body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { font-family: var(--font-display); color: var(--text); text-wrap: balance; }
+::selection { background: #dbeafe; color: #1e3a8a; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--focus); outline-offset: 2px;
+}
+
+/* Page header: title + one-line description, as in the prototype. */
+.page-head { margin-bottom: 1.5rem; }
+.page-title { margin: 0; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
+.page-sub { margin: 0.25rem 0 0; font-size: 0.875rem; color: #475569; }
+
+/* Single-elevation surface: white, hairline border, 8px radius. */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; }
+.card > h2:first-child, .card h2.section-title { margin: 0 0 0.75rem; font-size: 1.05rem; font-weight: 600; }
+.surface { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.surface-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0.875rem 1.25rem; border-bottom: 1px solid var(--border); }
+.surface .ant-table-wrapper { margin: 0; }
+
+/* Form fields: label above, hint and error below (errors come from the API). */
+.field { display: grid; gap: 0.3rem; margin-bottom: 1rem; }
+.field > label, .field legend { font-size: 0.8125rem; font-weight: 500; color: var(--text-2); }
+.field .hint { margin: 0; font-size: 0.75rem; color: var(--muted); }
+.field .error { margin: 0; font-size: 0.8125rem; color: var(--danger); font-weight: 500; }
+.field .ant-select { width: 100%; }
+
+.notice { border: 1px solid var(--border); background: var(--neutral-bg); padding: 0.75rem 1rem; border-radius: 8px;
+  margin: 1rem 0; font-size: 0.875rem; color: var(--text-2); }
+.notice.warn { border-color: #fde68a; background: var(--warn-bg); color: #78350f; }
+
+.mono, .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.num { text-align: right; white-space: nowrap; }
+.muted { color: var(--muted); }
+.nowrap { white-space: nowrap; }
+.empty { color: var(--muted); padding: 2rem 1rem; text-align: center; }
+.ant-table td.why { white-space: normal; min-width: 14rem; }
+.ant-table td, .ant-table th { white-space: nowrap; }
+.ant-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; }
+.ant-btn > .anticon + span { margin-left: 0; }
+
+/* "Acting agent" select on the dark sidebar (NG-ZORRO renders its inner parts outside component styles). */
+.agent-select.ant-select:not(.ant-select-customize-input) .ant-select-selector {
+  background: #0f172a; border-color: #334155; color: #f1f5f9; font-size: 0.75rem; }
+.agent-select.ant-select .ant-select-arrow { color: #94a3b8; }
+.agent-select.ant-select-focused:not(.ant-select-disabled) .ant-select-selector { border-color: #3b82f6 !important; box-shadow: none !important; }
+.agent-dropdown .ant-select-item { font-size: 0.8125rem; }
+
+/* Table headers: small slate sans labels without column separators (prototype table head). */
+.ant-table-thead > tr > th { font-family: inherit; font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+.ant-table-thead > tr > th:not(:last-child):not(.ant-table-selection-column):not(.ant-table-row-expand-icon-cell):not([colspan])::before { display: none; }
+.ant-table-tbody > tr > td { color: var(--text); }
+.ant-table-content { overflow-x: auto; }
